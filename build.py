@@ -57,7 +57,7 @@ ART='<img src="assets/cake-illustration.svg" width="620" height="560" alt="Decor
 def root(page,title,desc,body):
     nav=''.join(f'<a href="{file}"'+(' aria-current="page"' if file==page else '')+f'>{label}</a>' for file,label in N)
     Path(page).write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffeff5"><meta name="description" content="{html.escape(desc)}"><title>{html.escape(title)} | Cake-A-Boo Colombo</title><link rel="icon" href="assets/rosette.svg"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/site.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffeff5"><meta name="description" content="{html.escape(desc)}"><title>{html.escape(title)} | Cake-A-Boo Colombo</title><link rel="icon" href="assets/rosette.svg"><link rel="stylesheet" href="assets/pink-atelier.css"><script defer src="assets/pink-atelier.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><div class="preview-note">Website concept · Not an official ordering site</div>
 <header class="masthead"><div class="wrap mast-inner"><a class="wordmark" href="index.html" aria-label="Cake-A-Boo home">Cake<span>-a-</span>Boo<i>.</i><small>COLOMBO</small></a><nav aria-label="Main navigation">{nav}</nav><a class="button small mast-cta" href="plan.html">Plan a cake</a></div></header>
 <main id="main">{body}</main>
