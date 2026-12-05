@@ -1,64 +1,69 @@
 'use strict';
-const grid = document.querySelector('#instagram-posts');
-const dialog = document.querySelector('#post-view');
-const frame = document.querySelector('#photo-frame');
-const postLink = document.querySelector('#photo-link');
-let opener;
-for (const item of window.cakeABooPosts || []) {
-  let url;
-  try { url = new URL(item.url); } catch { continue; }
-  const match = url.pathname.match(/^\/(?:cake_a_boo_colombo\/)?(p|reel)\/([A-Za-z0-9_-]+)\/?$/);
-  if (url.origin !== 'https://www.instagram.com' || !match) continue;
-  const post = document.createElement('article');
-  post.className = 'post';
-  const caption = document.createElement('h3'); caption.textContent = item.label;
-  const load = document.createElement('button');
-  load.type = 'button'; load.className = 'button outline'; load.textContent = 'View cake photo';
-  load.setAttribute('aria-label', 'View photo: '+item.label);
-  const open = document.createElement('a');
-  open.href = url.href; open.target = '_blank'; open.rel = 'noopener noreferrer';
-  open.textContent = 'Original post'; open.className = 'textlink';
-  post.append(caption,load,open); grid.append(post); grid.hidden = false;
-  load.addEventListener('click', () => {
-    opener = load;
-    const embed = document.createElement('iframe');
-    embed.src = 'https://www.instagram.com/'+match[1]+'/'+match[2]+'/embed/';
-    embed.title = item.label+' on Instagram';
-    embed.referrerPolicy = 'strict-origin-when-cross-origin'; embed.allowFullscreen = true;
-    frame.replaceChildren(embed);
-    postLink.href = url.href;
-    document.querySelector('#photo-title').textContent = item.label;
-    dialog.showModal();
-  });
+const gallery = document.querySelector('#gallery-grid');
+if (gallery) {
+  const cards = [...gallery.querySelectorAll('[data-kind]')];
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  const total = document.querySelector('#gallery-count');
+  const previous = document.querySelector('#prev');
+  const next = document.querySelector('#next');
+  const pages = document.querySelector('#pagination');
+  const pageText = document.querySelector('#page-text');
+  let kind = 'All', page = 1;
+  const batch = 6;
+  function embed(slot) {
+    if (slot.querySelector('iframe')) return;
+    const viewer = document.createElement('iframe');
+    viewer.src = slot.dataset.embed;
+    viewer.title = (slot.dataset.title || 'Cake-A-Boo post')+' on Instagram';
+    viewer.loading = 'lazy'; viewer.referrerPolicy = 'strict-origin-when-cross-origin';
+    viewer.allowFullscreen = true;
+    slot.querySelector('button').hidden = true;
+    slot.append(viewer);
+  }
+  for (const slot of gallery.querySelectorAll('[data-embed]')) {
+    slot.querySelector('button').addEventListener('click', () => { embed(slot); slot.querySelector('iframe')?.focus(); });
+  }
+  function render() {
+    const matches = cards.filter(c => kind === 'All' || c.dataset.kind === kind);
+    const last = Math.max(1, Math.ceil(matches.length / batch));
+    const start = (page-1)*batch;
+    const shown = matches.slice(start,start+batch);
+    cards.forEach(card => { card.hidden = !shown.includes(card); });
+    shown.forEach(card => { if (card.dataset.kind !== 'Reel') embed(card.querySelector('[data-embed]')); });
+    total.textContent = matches.length ? `Showing ${start+1}–${start+shown.length} of ${matches.length}` : 'No posts';
+    pageText.textContent = `Page ${page} of ${last}`;
+    previous.disabled = page === 1; next.disabled = page === last; pages.hidden = last === 1;
+  }
+  function backToGallery(){ document.querySelector('.gallery-bar').scrollIntoView({block:'start'}); }
+  filters.forEach(button => button.addEventListener('click', () => {
+    kind = button.dataset.filter; page = 1;
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b===button)));
+    render();
+  }));
+  previous.addEventListener('click',()=>{page--;render();backToGallery();});
+  next.addEventListener('click',()=>{page++;render();backToGallery();});
+  render();
 }
-document.querySelector('#close-post').addEventListener('click',() => dialog.close());
-dialog.addEventListener('close', () => { frame.replaceChildren(); opener?.focus(); });
 const form = document.querySelector('#cake-form');
-const draft = document.querySelector('#draft');
-const message = document.querySelector('#message');
-const status = document.querySelector('#status');
-const date = form.elements.date;
-function today(){
-  const d = new Date();
-  return [d.getFullYear(), d.getMonth()+1, d.getDate()].map((n,i) => i ? String(n).padStart(2,'0') : String(n)).join('-');
-}
-date.min = today();
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const formatted = new Intl.DateTimeFormat('en-LK',{day:'numeric',month:'long',year:'numeric'}).format(new Date(data.get('date') + 'T12:00:00'));
-  const notes = String(data.get('notes') || '').trim();
-  message.value = ['Hi Cake-A-Boo! Could you let me know if you’re available for a custom cake?', '', 'Occasion: '+data.get('occasion'), 'Event date: '+formatted, 'Servings: '+data.get('servings'), ...(notes?['Design: '+notes]:[]), '', 'Could you also share a price estimate and the pickup or delivery options? Thanks!'].join('\n');
-  draft.hidden = false;
-  status.textContent = 'Draft ready. Nothing has been sent.';
-  message.focus();
-});
-document.querySelector('#copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(message.value); status.textContent = 'Draft copied.'; }
-  catch { message.focus(); message.select(); status.textContent = 'Draft selected. Use your device’s Copy command.'; }
-});
-
-for (const link of document.querySelectorAll('[data-occasion]')) {
-  link.addEventListener('click', () => { form.elements.occasion.value = link.dataset.occasion; });
+if(form){
+  const date = form.elements.date, draft=document.querySelector('#draft'), message=document.querySelector('#message'), status=document.querySelector('#status');
+  const today=new Date();
+  date.min=[today.getFullYear(),today.getMonth()+1,today.getDate()].map((n,i)=>i?String(n).padStart(2,'0'):String(n)).join('-');
+  const choices={birthday:'Birthday',wedding:'Wedding or engagement',anniversary:'Anniversary'};
+  const prefill=new URLSearchParams(location.search).get('occasion');
+  if(Object.hasOwn(choices,prefill)) form.elements.occasion.value=choices[prefill];
+  form.addEventListener('submit',e=>{
+    e.preventDefault(); if(!form.reportValidity()) return;
+    const values=new FormData(form);
+    const day=new Intl.DateTimeFormat('en-LK',{day:'numeric',month:'long',year:'numeric'}).format(new Date(values.get('date')+'T12:00:00'));
+    const notes=String(values.get('notes')||'').trim();
+    message.value=['Hi Cake-A-Boo! Could you let me know if you’re available for a custom cake?','',
+      'Occasion: '+values.get('occasion'),'Event date: '+day,'Servings: '+values.get('servings'),
+      ...(notes?['Design and flavour notes: '+notes]:[]),'','Could you share a price estimate and pickup or delivery options? Thank you!'].join('\n');
+    draft.hidden=false; status.textContent='Draft ready. Nothing has been sent.';message.focus();
+  });
+  document.querySelector('#copy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(message.value);status.textContent='Draft copied.';}
+    catch{message.focus();message.select();status.textContent='Draft selected. Use your device’s Copy command.';}
+  });
 }
