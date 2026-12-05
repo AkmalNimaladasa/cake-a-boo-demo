@@ -57,7 +57,7 @@ ART='<img src="assets/cake-illustration.svg" width="620" height="560" alt="Decor
 def root(page,title,desc,body):
     nav=''.join(f'<a href="{file}"'+(' aria-current="page"' if file==page else '')+f'>{label}</a>' for file,label in N)
     home=page=='index.html'
-    home_css='<link rel="stylesheet" href="assets/home-atelier.css">' if home else ''
+    home_css='<link rel="stylesheet" href="assets/home-cakebook.css">' if home else ''
     body_attr=' class="home-page"' if home else ''
     notice='<div class="preview-note">Website concept · Not an official ordering site</div>'
     Path(page).write_text(f'''<!doctype html>
@@ -111,12 +111,26 @@ def home_card(pic,title,desc,href,kind):
     id,label,alt=pic
     return f'<a class="occasion-photo" href="{href}">{picture(id,alt)}<div class="occasion-caption"><p class="eyebrow">{kind}</p><h3>{title}</h3><p>{desc}</p></div></a>'
 
+EXTRA_HOME=[
+ ('ribbon-pink-cake','Pink ribbon piping','Close-up of a round cake covered in swirls of pink icing'),
+ ('sculptural-wedding-cake','Sculptural wedding cake','Tall white sculptural tiers with folded icing'),
+ ('cherry-character-cake','Cherries and pink piping','Pink character cake with a ring of cherries on top'),
+ ('seashell-cake','Sugar seashells','Pink beach-themed cake with shells and a starfish'),
+ ('white-wedding-tiers','White wedding tiers','Slim white wedding tiers dotted with pale flowers'),
+ ('painted-night-cake','Painted night sky','Square cake painted with swirls of blue and midnight icing'),
+ ('pink-character-cake','Pink character cake','Pink cake with a rainbow and small character topper'),
+ ('daisy-tier-cake','Pink and white daisies','Tall pastel cake with white daisies and sugar bubbles'),
+]
+def home_feed(id,label):
+    return f'<figure class="home-feed-card">{embed("p",id,label)}<figcaption>{ext(post(A,"p",id),label,"text-link")}</figcaption></figure>'
+
 root('index.html','Custom cakes in Wellawatta','A five-page unofficial Cake-A-Boo Colombo website concept.',f'''
 <section class="hero cover-hero" aria-labelledby="home-title">
 {picture('daisy-cupcakes','Pink daisy cupcakes from Cake-A-Boo','cover-photo',True)}
-<div class="wrap hero-copy"><p class="eyebrow">Handmade by Vidurshi · Colombo 06</p><h1 id="home-title">Make a wish.<br><em>Make it cake.</em></h1><p class="lead">From a little birthday surprise to the cake at the centre of a wedding. Find a design you love, then make it yours.</p><div class="actions"><a class="button" href="plan.html">Plan your cake</a><a class="button outline" href="gallery.html">See the cakes</a></div></div>
+<div class="wrap hero-copy"><p class="eyebrow">Handmade by Vidurshi · Colombo 06</p><h1 id="home-title">Make a wish.<br><em>Make it cake.</em></h1><p class="lead">From a little birthday surprise to the cake at the centre of a wedding. Find a design you love, then make it yours.</p><div class="actions"><a class="button" href="plan.html">Plan your cake</a><a class="button outline" href="#photo-strip">See the cakes</a></div></div>
 </section>
 <div class="ribbon"><div class="wrap"><span>Made in Wellawatta</span><span>Custom celebrations & weddings</span><span>By Vidurshi · Since 2016</span></div></div>
+<section class="home-first-gallery" id="photo-strip"><div class="wrap"><div class="photo-strip-heading"><div><p class="eyebrow">From Cake-A-Boo’s CakeBook</p><h2>A first look.</h2></div><a class="text-link" href="#photo-wall">See more cakes</a></div><div class="photo-grid photo-strip-grid">{photo_gallery(EXTRA_HOME[:6])}</div></div></section>
 <div class="word-of-mouth"><div class="wrap review-strip"><p>“It was a gallery of artistic cakery.”</p><p>“Cake looked gorgeous and it was very tasty.”</p><a class="text-link" href="reviews.html">Read the reviews</a></div></div>
 
 <section class="section wrap split editorial-feature home-feature"><figure class="featured-local">{picture('floral-celebrations','Two custom floral cakes with matching cupcakes')}<figcaption>From Cake-A-Boo’s CakeBook Highlight</figcaption></figure><div><p class="eyebrow home-kicker">The finishing touches</p><h2>A cake to gather <em>around.</em></h2><p>Hand-piped flowers for one celebration. A cake full of tiny sugar characters for another. Bring a detail you love, and start a design of your own.</p><a class="button" href="flavours.html">Explore flavours & details</a></div></section>
@@ -132,8 +146,11 @@ root('index.html','Custom cakes in Wellawatta','A five-page unofficial Cake-A-Bo
 <figure class="studio-film">{embed('reel','DbJAnYqsB4z','A Cake-A-Boo reel')}<figcaption>{ext(post(A,'reel','DbJAnYqsB4z'),'Original reel on Instagram','text-link')}</figcaption></figure>
 </section>
 
-<section class="home-look"><div class="wrap"><div class="home-centered"><p class="eyebrow">The CakeBook</p><h2>Look <em>a little closer.</em></h2><p>Tap any photo to see the real cake details up close.</p></div><div class="photo-grid home-photo-grid">{photo_gallery([K[3],K[4],K[5],K[7]])}</div><a class="button outline" href="gallery.html">See all cakes and reels</a></div></section>
+<section class="home-look" id="photo-wall"><div class="wrap"><div class="home-centered"><p class="eyebrow">The CakeBook</p><h2>Look <em>a little closer.</em></h2><p>Tap any photo to see the real cake details up close.</p></div><div class="photo-grid home-photo-grid">{photo_gallery([EXTRA_HOME[6],K[7],K[4],EXTRA_HOME[7],K[3],K[6],K[2],K[5],K[8],K[0],K[1],K[9]])}</div><a class="button outline" href="gallery.html">See all cakes and reels</a></div></section>
 
+<section class="section wrap home-feed"><div class="section-top"><div><p class="eyebrow">From the Cake-A-Boo feed</p><h2>More cakes, <em>right here.</em></h2></div><p>Four original Instagram posts, including a floral showpiece and a playful character cake.</p></div><div class="home-feed-grid">
+{home_feed('DgKcE4bEgTK','Fruit and fresh florals')}{home_feed('DfmxQmeDaQm','Minnie Mouse cake')}{home_feed('DePTb3mjdLm','Duckling-themed cake')}{home_feed('DePVRy2Ehne','Wedding cake with florals')}
+</div></section>
 <section class="home-finale" aria-labelledby="home-finale-title">
 {picture('jungle-cupcakes','Cake-A-Boo cupcakes with jungle-animal toppers','cover-photo')}
 <div class="wrap"><p class="eyebrow">Your date, your design</p><h2 id="home-finale-title">Leave room <em>for cake.</em></h2><p>Bring your date, guest count and a photo you love. Put it all in one brief for the baker.</p><div class="actions"><a class="button" href="plan.html">Build a cake brief</a><a class="button outline" href="reviews.html">Read customer reviews</a></div></div>
