@@ -56,10 +56,14 @@ N=[('index.html','Home'),('gallery.html','Gallery'),('flavours.html','Flavours &
 ART='<img src="assets/cake-illustration.svg" width="620" height="560" alt="Decorative illustration of a tiered cake with pink piping and cherries">'
 def root(page,title,desc,body):
     nav=''.join(f'<a href="{file}"'+(' aria-current="page"' if file==page else '')+f'>{label}</a>' for file,label in N)
+    home=page=='index.html'
+    home_css='<link rel="stylesheet" href="assets/home-atelier.css">' if home else ''
+    body_attr=' class="home-page"' if home else ''
+    notice='<div class="preview-note">Website concept · Not an official ordering site</div>'
     Path(page).write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffeff5"><meta name="description" content="{html.escape(desc)}"><title>{html.escape(title)} | Cake-A-Boo Colombo</title><link rel="icon" href="assets/rosette.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/cake-editorial.css"><script defer src="assets/cake-editorial.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><div class="preview-note">Website concept · Not an official ordering site</div>
-<header class="masthead"><div class="wrap mast-inner"><a class="wordmark" href="index.html" aria-label="Cake-A-Boo home">Cake<span>-a-</span>Boo<i>.</i><small>COLOMBO</small></a><nav aria-label="Main navigation">{nav}</nav><a class="button small mast-cta" href="plan.html">Plan a cake</a></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffeff5"><meta name="description" content="{html.escape(desc)}"><title>{html.escape(title)} | Cake-A-Boo Colombo</title><link rel="icon" href="assets/rosette.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/cake-editorial.css">{home_css}<script defer src="assets/cake-editorial.js"></script></head>
+<body{body_attr}><a class="skip" href="#main">Skip to content</a>{"" if home else notice}
+<header class="masthead"><div class="wrap mast-inner"><a class="wordmark" href="index.html" aria-label="Cake-A-Boo home">Cake<span>-a-</span>Boo<i>.</i><small>COLOMBO</small></a><nav aria-label="Main navigation">{nav}</nav><a class="button small mast-cta" href="plan.html">Plan a cake</a></div></header>{notice if home else ""}
 <main id="main">{body}</main>
 <footer class="foot"><div class="wrap foot-inner"><a href="index.html" class="wordmark">Cake<span>-a-</span>Boo<i>.</i></a><p>Wellawatta, Colombo 06<br>Unofficial website concept</p>{ext(A+'/', '@cake_a_boo_colombo','text-link')}</div></footer>
 </body></html>''')
@@ -103,20 +107,37 @@ def viewer():
     return '<dialog id="media-viewer" aria-label="Enlarged photo"><button class="button outline" type="button" id="media-close">Close</button><img alt="" id="media-large"></dialog>'
 
 featured=f'''<figure class="feature-frame"><div class="feature-embed">{embed('p','DgKcE4bEgTK','Fruit and fresh florals',True)}</div><figcaption><span>From the Cake-A-Boo feed</span>{ext(post(A,'p','DgKcE4bEgTK'),'Original post','text-link')}</figcaption></figure>'''
+def home_card(pic,title,desc,href,kind):
+    id,label,alt=pic
+    return f'<a class="occasion-photo" href="{href}">{picture(id,alt)}<div class="occasion-caption"><p class="eyebrow">{kind}</p><h3>{title}</h3><p>{desc}</p></div></a>'
+
 root('index.html','Custom cakes in Wellawatta','A five-page unofficial Cake-A-Boo Colombo website concept.',f'''
 <section class="hero cover-hero" aria-labelledby="home-title">
-{picture('daisy-cupcakes','Pastel cupcakes topped with smiling daisies','cover-photo',True)}
-<div class="wrap hero-copy"><p class="eyebrow">Handmade by Vidurshi · Colombo 06</p><h1 id="home-title">Make a wish.<br><em>Make it cake.</em></h1><p class="lead">From a little birthday surprise to the cake at the centre of a wedding. Find a design you love, then make it yours.</p><div class="actions"><a class="button" href="plan.html">Plan your cake</a><a class="button outline" href="gallery.html">Browse the cakes</a></div></div>
+{picture('daisy-cupcakes','Pink daisy cupcakes from Cake-A-Boo','cover-photo',True)}
+<div class="wrap hero-copy"><p class="eyebrow">Handmade by Vidurshi · Colombo 06</p><h1 id="home-title">Make a wish.<br><em>Make it cake.</em></h1><p class="lead">From a little birthday surprise to the cake at the centre of a wedding. Find a design you love, then make it yours.</p><div class="actions"><a class="button" href="plan.html">Plan your cake</a><a class="button outline" href="gallery.html">See the cakes</a></div></div>
 </section>
 <div class="ribbon"><div class="wrap"><span>Made in Wellawatta</span><span>Custom celebrations & weddings</span><span>By Vidurshi · Since 2016</span></div></div>
 <div class="word-of-mouth"><div class="wrap review-strip"><p>“It was a gallery of artistic cakery.”</p><p>“Cake looked gorgeous and it was very tasty.”</p><a class="text-link" href="reviews.html">Read the reviews</a></div></div>
-<section class="section wrap split editorial-feature"><figure class="featured-local">{picture('floral-celebrations','Two custom floral cakes with matching cupcakes')}<figcaption>From Cake-A-Boo’s CakeBook Highlight</figcaption></figure><div><p class="eyebrow">The finishing touches</p><h2>When the cake <em>is the centrepiece.</em></h2><p>From hand-piped flowers to playful sugar figures, see the original designs before deciding what you’d like for your own celebration.</p><a class="button" href="flavours.html">Explore designs & details</a></div></section>
-<section class="section wrap"><div class="section-top"><div><p class="eyebrow">Start with the occasion</p><h2>What are we celebrating?</h2></div><p>Pick an occasion to prefill your cake brief.</p></div><div class="cards">
-{card('Birthday','Tell the baker about the theme, favourite colours, and who it’s for.','plan.html?occasion=birthday','Plan a birthday cake')}
-{card('Wedding','Collect the details that connect the cake to the rest of the day.','plan.html?occasion=wedding','Plan a wedding cake')}
-{card('Anniversary','A favourite flavour, a little message, and something just for two.','plan.html?occasion=anniversary','Plan an anniversary cake')}
-</div></section>
-<section class="pink-band"><div class="wrap split"><figure class="featured-local">{picture("lychee-rose","Sweet Lychee Rose dessert in a white dish")}<figcaption>Sweet Lychee Rose · From the Flavours Highlight</figcaption></figure><div><p class="eyebrow">Browse the highlights</p><h2>From flavour to finish.</h2><p>A few places to start: Cake-A-Boo’s flavour highlight, its design book, and what customers shared after the celebration.</p><div class="actions"><a class="button" href="flavours.html">Explore flavours & details</a><a class="text-link" href="reviews.html">Read the reviews</a></div></div></div></section>
+
+<section class="section wrap split editorial-feature home-feature"><figure class="featured-local">{picture('floral-celebrations','Two custom floral cakes with matching cupcakes')}<figcaption>From Cake-A-Boo’s CakeBook Highlight</figcaption></figure><div><p class="eyebrow home-kicker">The finishing touches</p><h2>A cake to gather <em>around.</em></h2><p>Hand-piped flowers for one celebration. A cake full of tiny sugar characters for another. Bring a detail you love, and start a design of your own.</p><a class="button" href="flavours.html">Explore flavours & details</a></div></section>
+
+<section class="occasion-band"><div class="wrap"><div class="home-centered"><p class="eyebrow">Start with the occasion</p><h2>What are we <em>celebrating?</em></h2><p>Pick a starting point to prefill your cake brief.</p></div><div class="occasion-photos">
+{home_card(K[1],'Birthday','A favourite colour or a playful theme.','plan.html?occasion=birthday','Make it playful')}
+{home_card(K[0],'Wedding or engagement','Let your flowers and colours set the tone.','plan.html?occasion=wedding','For the big day')}
+{home_card(K[9],'Anniversary','Something personal to share.','plan.html?occasion=anniversary','Just for two')}
+</div></div></section>
+
+<section class="section wrap split editorial-feature studio-feature">
+<div><p class="eyebrow home-kicker">A little Cake-A-Boo film</p><h2>See it <em>in motion.</em></h2><p>Take a closer look at the cakes as Cake-A-Boo shares them. You can play this reel here or see the rest in the gallery.</p><a class="button" href="gallery.html">Explore the gallery</a></div>
+<figure class="studio-film">{embed('reel','DbJAnYqsB4z','A Cake-A-Boo reel')}<figcaption>{ext(post(A,'reel','DbJAnYqsB4z'),'Original reel on Instagram','text-link')}</figcaption></figure>
+</section>
+
+<section class="home-look"><div class="wrap"><div class="home-centered"><p class="eyebrow">The CakeBook</p><h2>Look <em>a little closer.</em></h2><p>Tap any photo to see the real cake details up close.</p></div><div class="photo-grid home-photo-grid">{photo_gallery([K[3],K[4],K[5],K[7]])}</div><a class="button outline" href="gallery.html">See all cakes and reels</a></div></section>
+
+<section class="home-finale" aria-labelledby="home-finale-title">
+{picture('jungle-cupcakes','Cake-A-Boo cupcakes with jungle-animal toppers','cover-photo')}
+<div class="wrap"><p class="eyebrow">Your date, your design</p><h2 id="home-finale-title">Leave room <em>for cake.</em></h2><p>Bring your date, guest count and a photo you love. Put it all in one brief for the baker.</p><div class="actions"><a class="button" href="plan.html">Build a cake brief</a><a class="button outline" href="reviews.html">Read customer reviews</a></div></div>
+</section>{viewer()}
 ''')
 def media(kind,id,label,category,acct):
     return f'''<article class="media-card" data-kind="{category}"><div class="media-slot" data-embed="{IG}/{kind}/{id}/embed/" data-title="{html.escape(label)}"><button class="load-media button outline" type="button">{'Play reel' if kind=='reel' else 'Show cake photo'}</button></div><div class="media-meta"><p class="eyebrow">{category}</p><h3>{label}</h3>{ext(post(acct,kind,id),'Original on Instagram','text-link')}</div></article>'''
