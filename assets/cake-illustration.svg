@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 560">
+<defs>
+<radialGradient id="bg" cx="45%" cy="32%" r="72%"><stop stop-color="#ffdfd7"/><stop offset="1" stop-color="#eba4bd"/></radialGradient>
+<linearGradient id="side"><stop stop-color="#d97e9b"/><stop offset=".41" stop-color="#f2b2bb"/><stop offset=".72" stop-color="#f7c1c4"/><stop offset="1" stop-color="#da819f"/></linearGradient>
+<linearGradient id="cream"><stop stop-color="#e0a5ae"/><stop offset=".45" stop-color="#fff0df"/><stop offset=".8" stop-color="#ffdfd5"/><stop offset="1" stop-color="#cf8a9e"/></linearGradient>
+<linearGradient id="stand"><stop stop-color="#b6697f"/><stop offset=".45" stop-color="#ffd9cc"/><stop offset="1" stop-color="#9a4965"/></linearGradient>
+<radialGradient id="cherry" cx=".32" cy=".24" r=".8"><stop stop-color="#f57683"/><stop offset=".55" stop-color="#b32e52"/><stop offset="1" stop-color="#791737"/></radialGradient>
+<pattern id="dots" patternUnits="userSpaceOnUse" width="24" height="24"><circle cx="2" cy="2" r=".75" fill="#53263c" opacity=".14"/></pattern>
+<g id="berry"><path d="M1 3Q-4-14 11-26" fill="none" stroke="#673348" stroke-width="2.5" stroke-linecap="round"/><path d="M0 1c-9-8-19 3-13 12 5 10 20 10 26 0C20 3 8-5 0 1Z" fill="url(#cherry)"/><path d="M-9 6q0-3 4-4" stroke="#ffbbbd" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+</defs>
+<path fill="url(#bg)" d="M0 0h620v560H0z"/><path fill="url(#dots)" d="M0 0h620v560H0z"/>
+<circle cx="313" cy="247" r="190" fill="none" stroke="#fff0df" stroke-width="1.4" opacity=".8"/><circle cx="313" cy="247" r="201" fill="none" stroke="#fff0df" opacity=".45"/>
+<g fill="none" stroke="#a04964" stroke-width="1.3" opacity=".75"><path d="M104 175v28m-14-14h28m390-52v44m-22-22h44M474 240v25m-12-12h24M124 311v38m-19-19h38"/><path d="M92 189q12 0 12-12 0 12 12 12-12 0-12 12 0-12-12-12Zm400-30q16 0 16-16 0 16 16 16-16 0-16 16 0-16-16-16Z" fill="#fff0df"/></g>
+<ellipse cx="314" cy="482" rx="199" ry="25" fill="#8d3759" opacity=".20"/>
+<path d="M292 413q13 40-11 53c-8 5-21 6-31 11v13c35 15 92 15 128 0v-13c-10-5-23-6-31-11-24-13-11-53-11-53Z" fill="url(#stand)" stroke="#a2526b" stroke-width="2"/><ellipse cx="314" cy="478" rx="64" ry="14" fill="#e9a3ad"/><path d="M128 397v16c16 48 357 48 373 0v-16" fill="url(#stand)" stroke="#a2526b" stroke-width="2"/><ellipse cx="315" cy="397" rx="187" ry="41" fill="#ffe2d2" stroke="#a2526b" stroke-width="2"/>
+<path d="M165 281v100c0 23 68 44 150 44s150-21 150-44V281" fill="url(#side)" stroke="#ab5473" stroke-width="2"/><ellipse cx="315" cy="281" rx="150" ry="46" fill="#ffe0d3" stroke="#ab5473" stroke-width="2"/>
+<path d="M167 331q32 40 64 17 40 52 84 23 44 29 84-23 32 23 64-17M170 380q24 1 31 14 16-12 29 5 20-14 35 11 25-16 50 5 25-21 50-5 15-25 35-11 13-17 29-5 7-13 31-14" stroke="#a84a6d" stroke-width="10" stroke-linecap="round" fill="none" opacity=".35"/>
+<path d="M167 327q32 40 64 17 40 52 84 23 44 29 84-23 32 23 64-17M170 375q24 1 31 14 16-12 29 5 20-14 35 11 25-16 50 5 25-21 50-5 15-25 35-11 13-17 29-5 7-13 31-14" stroke="#ffe3d9" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M215 180v99c0 20 45 34 100 34s100-14 100-34v-99" fill="url(#cream)" stroke="#ad6179" stroke-width="2"/><ellipse cx="315" cy="180" rx="100" ry="33" fill="#fff1df" stroke="#ad6179" stroke-width="2"/>
+<path d="M216 201q28 32 52 17 23 35 47 19 24 16 47-19 24 15 52-17M217 271q19 20 34 11 15 24 31 12 17 22 33 9 16 13 33-9 16 12 31-12 15 9 34-11" fill="none" stroke="#d680a0" stroke-width="8" stroke-linecap="round"/>
+<g fill="#8b2550"><circle cx="232" cy="241" r="3"/><circle cx="259" cy="257" r="3"/><circle cx="292" cy="265" r="3"/><circle cx="338" cy="265" r="3"/><circle cx="371" cy="257" r="3"/><circle cx="398" cy="241" r="3"/></g>
+<g fill="#f7b4c2" stroke="#b85e7b" stroke-width="1.5"><path d="M229 175q-8-12 3-17 4-16 15-8 10-1 11 12 9 9-3 17Z"/><path d="M290 158q-8-12 3-17 4-16 15-8 10-1 11 12 9 9-3 17Z"/><path d="M359 161q-8-12 3-17 4-16 15-8 10-1 11 12 9 9-3 17Z"/><path d="M394 181q-8-12 3-17 4-16 15-8 10-1 11 12 9 9-3 17Z"/></g>
+<use href="#berry" transform="translate(246 142) scale(.83)"/><use href="#berry" transform="translate(307 126) scale(.98)"/><use href="#berry" transform="translate(373 131) scale(.78)"/><use href="#berry" transform="translate(205 282) scale(.74)"/><use href="#berry" transform="translate(424 275) scale(.83)"/>
+<path d="M285 183q24 17 51 0" fill="none" stroke="#c67791" stroke-width="2" stroke-linecap="round"/>
+</svg>

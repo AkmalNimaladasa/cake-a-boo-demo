@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fcf3e8">
+<title>Cake-A-Boo Colombo | Custom cake website concept</title>
+<meta name="description" content="An unofficial website concept for Cake-A-Boo Colombo, a bespoke cake business in Wellawatta.">
+<link rel="icon" href="assets/rosette.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/gallery.js"></script><script defer src="assets/site.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="masthead"><div class="header wrap">
+<a class="wordmark" href="./" aria-label="Cake-A-Boo Colombo home">Cake<span>-a-</span>Boo<i>.</i></a>
+<nav aria-label="Main navigation"><a href="#main">Home</a><a href="#gallery">The gallery</a><a href="#occasions">Occasions</a><a href="#how">How to order</a></nav><a class="button compact header-cta" href="#quote">Plan a cake</a>
+</div></header>
+<div class="notice">Unofficial website concept <span>·</span> No orders are taken on this site</div>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy wrap">
+<p class="eyebrow">Bespoke cakes · Wellawatta, Colombo</p>
+<h1 id="hero-title">Make a wish.<br><em>Make it cake.</em></h1>
+<p class="lede">Wedding tiers and birthday cakes, made for the people and details that make the day yours.</p>
+<div class="actions"><a class="button" href="#quote">Plan your cake</a><a class="button outline hero-outline" href="#gallery">See their cakes</a></div>
+</div>
+<p class="art-credit">Illustration · Not a product photo</p>
+</section>
+<ul class="proof" aria-label="About Cake-A-Boo"><li>Handmade in Colombo 06</li><li>Custom celebration cakes</li><li>By Vidurshi · Since 2016</li></ul>
+<section class="gallery-section" id="gallery">
+<div class="wrap">
+<div class="section-intro"><div><p class="eyebrow">Cake-A-Boo on Instagram</p><h2>Find your inspiration.</h2></div><p>Take a look at Cake-A-Boo’s work, then bring your favourite details into your own cake brief.</p></div>
+<div class="feature">
+<div class="feature-media"><iframe src="https://www.instagram.com/p/DgKcE4bEgTK/embed/" title="Cake-A-Boo floral cake photo on Instagram" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="feature-copy"><p class="eyebrow">The featured cake</p><h3>Flowers, fruit, and a little drama.</h3><p>A floral cake from Cake-A-Boo’s own feed. Bring a detail you love into your brief, or start with a completely different idea.</p><a class="textlink" href="https://www.instagram.com/cake_a_boo_colombo/p/DgKcE4bEgTK/" target="_blank" rel="noopener noreferrer">Open the original photo on Instagram</a></div>
+</div>
+<div class="gallery-grid" id="instagram-posts" hidden></div>
+<dialog id="post-view" aria-labelledby="photo-title"><div class="dialog-head"><h3 id="photo-title">Cake-A-Boo photo</h3><button type="button" class="button outline" id="close-post">Close</button></div><div id="photo-frame"></div><a class="textlink" id="photo-link" target="_blank" rel="noopener noreferrer">Open original on Instagram</a></dialog>
+<div class="ig-card"><img width="50" height="50" src="assets/rosette.svg" alt=""><div><strong>@cake_a_boo_colombo</strong><span>See the original cakes on their Instagram.</span></div><a class="button outline" href="https://www.instagram.com/cake_a_boo_colombo/" target="_blank" rel="noopener noreferrer">Browse Instagram</a></div>
+<noscript><p>You can see the cakes directly on Instagram using the link above.</p></noscript>
+</div>
+</section>
+<section class="occasions" id="occasions"><div class="wrap">
+<p class="eyebrow">Start with the occasion</p><h2>Who are we celebrating?</h2>
+<div class="occasion-grid">
+<a href="#quote" data-occasion="Birthday"><span>Birthday</span><small>A favourite colour, a theme, or something playful.</small></a>
+<a href="#quote" data-occasion="Wedding or engagement"><span>Wedding or engagement</span><small>Bring your flowers, colours, or favourite finish.</small></a>
+<a href="#quote" data-occasion="Anniversary"><span>Anniversary</span><small>Make it personal, down to the last detail.</small></a>
+</div></div></section>
+<section class="wrap process" id="how">
+<p class="eyebrow">The ordering process</p><h2>From idea to icing.</h2>
+<div class="steps">
+<article><span>01</span><h3>Check your date</h3><p>Take a look at the Availability highlight on Cake-A-Boo’s Instagram before making plans.</p></article>
+<article><span>02</span><h3>Describe your cake</h3><p>Share the occasion, how many people it should serve, and the design you have in mind.</p></article>
+<article><span>03</span><h3>Confirm with the baker</h3><p>Ask Cake-A-Boo directly to confirm availability, pricing and pickup or delivery options.</p></article>
+</div>
+</section>
+<section class="quote-section" id="quote">
+<div class="wrap quote-grid">
+<div><p class="eyebrow">Cake brief builder</p><h2>Tell us what<br>you’re celebrating.</h2><p>Put everything the baker needs in one message. This preview generates a draft you can copy. It does not take bookings or send anything.</p><details><summary>Where is Cake-A-Boo based?</summary><p>Wellawatta, Colombo. Confirm pickup or delivery directly with Cake-A-Boo on Instagram.</p></details><details><summary>Does a draft reserve a date?</summary><p>No. Dates, pricing and orders must be confirmed by Cake-A-Boo directly.</p></details></div>
+<form id="cake-form">
+<label>Occasion<select name="occasion" required><option value="">Choose an occasion</option><option>Birthday</option><option>Wedding or engagement</option><option>Anniversary</option><option>Other celebration</option></select></label>
+<div class="fields"><label>Event date<input type="date" name="date" required></label><label>Servings<input type="number" name="servings" min="1" step="1" placeholder="e.g. 16" required></label></div>
+<label>Design notes <span>(optional)</span><textarea name="notes" maxlength="300" rows="3" placeholder="Colours, theme, or a design you like"></textarea></label>
+<button type="submit" class="button">Create inquiry draft</button>
+<p class="quiet">Nothing is saved or sent.</p>
+<div id="draft" hidden><label for="message">Your draft</label><textarea id="message" rows="6" readonly></textarea><button id="copy" type="button" class="button outline">Copy draft</button><p id="status" class="quiet" role="status"></p></div>
+<noscript><p>Enable JavaScript to build a draft, or ask Cake-A-Boo directly on Instagram.</p></noscript>
+</form>
+</div>
+</section>
+</main>
+<footer class="footer wrap"><a class="wordmark" href="./">Cake<span>-a-</span>Boo<i>.</i></a><p>Wellawatta, Colombo · Unofficial website concept</p><a class="textlink" href="https://www.instagram.com/cake_a_boo_colombo/" target="_blank" rel="noopener noreferrer">Instagram</a></footer>
+<a class="button quick-plan" href="#quote">Plan a cake</a>
+</body>
+</html>
